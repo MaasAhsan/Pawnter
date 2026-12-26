@@ -1,0 +1,120 @@
+{
+  "name": "pawnter",
+  "productName": "Pawnter",
+  "version": "1.4.0",
+  "description": "A small pet that chases your mouse pointer, on your whole desktop.",
+  "main": "src/main.js",
+  "private": true,
+  "author": "Pawnter",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "sync-ui": "node scripts/sync-ui.js",
+    "dist:win": "electron-builder --win nsis --publish never",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux",
+    "dist:portable": "electron-builder --win portable --publish never"
+  },
+  "build": {
+    "appId": "app.pawnter.desktop",
+    "files": [
+      "src/**",
+      "ui/**",
+      "build/tray.png",
+      "build/icon.ico",
+      "package.json",
+      "LICENSE",
+      "licenses/**",
+      "!node_modules/koffi/{src,doc,vendor,benchmark,test}/**",
+      "!node_modules/koffi/build/koffi/{freebsd,openbsd,musl,linux_arm,linux_ia,linux_loong,linux_riscv,win32_ia}*/**"
+    ],
+    "asarUnpack": [
+      "**/*.node"
+    ],
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "files": [
+        "src/**",
+        "ui/**",
+        "build/tray.png",
+        "build/icon.ico",
+        "package.json",
+        "LICENSE",
+        "licenses/**",
+        "!node_modules/koffi/build/koffi/{darwin,linux}*/**"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.png",
+      "files": [
+        "src/**",
+        "ui/**",
+        "build/tray.png",
+        "build/icon.ico",
+        "package.json",
+        "LICENSE",
+        "licenses/**",
+        "!node_modules/koffi/build/koffi/{linux,win32}*/**"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "artifactName": "Pawnter-${version}.${ext}",
+      "files": [
+        "src/**",
+        "ui/**",
+        "build/tray.png",
+        "build/icon.ico",
+        "package.json",
+        "LICENSE",
+        "licenses/**",
+        "!node_modules/koffi/build/koffi/{darwin,win32}*/**"
+      ]
+    },
+    "portable": {
+      "artifactName": "Pawnter-${version}.${ext}"
+    },
+    "electronLanguages": [
+      "en-US"
+    ],
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Pawnter",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Pawnter-Setup-${version}.${ext}"
+    }
+  },
+  "dependencies": {
+    "koffi": "^2.16.4"
+  },
+  "devDependencies": {
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource/caveat-brush": "^6.0.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

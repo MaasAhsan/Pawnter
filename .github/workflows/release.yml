@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run dist:win
+      - name: Make a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(node -p "require('./package.json').version")
+          awk -v h="## $v" '{sub(/\r$/,"")} $0==h{on=1;next} /^## /{on=0} on' CHANGELOG.md > notes.md
+          grep -q . notes.md || { echo "CHANGELOG.md has no section for $v"; exit 1; }
+          (cd dist && printf '\nSHA-256: `%s`\n' "$(sha256sum "Pawnter-Setup-$v.exe" | cut -d' ' -f1)") >> notes.md
+          gh release create "v$v" "dist/Pawnter-Setup-$v.exe" --draft --target "$GITHUB_SHA" --title "Pawnter $v" --notes-file notes.md
