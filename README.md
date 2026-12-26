@@ -112,6 +112,12 @@ npm run dist:win -- -c.electronDist=download
 | `src/watchdog.js` | Brings the normal pointer back if the app stops |
 | `docs/RELEASING.md` | How to publish a new version |
 
+## Inspiration
+
+Pawnter was inspired by [Cat cursor](https://www.catcursor.space), made by [Bitan (@bitan_builds)](https://x.com/bitan_builds). If you like the idea, have a look at the original.
+
+Pawnter is a separate project. It isn't made or endorsed by Bitan.
+
 ## Licence
 
 Pawnter's code is under the [MIT licence](LICENSE). The fonts and libraries keep their own licences, listed below.
