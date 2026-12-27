@@ -10,7 +10,14 @@ app.commandLine.appendSwitch('enable-unsafe-swiftshader'); // draw properly on m
 if (!app.requestSingleInstanceLock()) app.exit(0);
 
 const UI = path.join(__dirname, '..', 'ui', 'index.html'), KEY = 'Control+Alt+P';
-const TYPES = ['cat', 'dog', 'bunny', 'fox', 'bear', 'frog', 'duck', 'penguin', 'ghost', 'slime', 'arrow', 'hand', 'pencil', 'wand', 'rocket', 'plane'];
+const TYPES = {
+  Home: ['cat', 'dog', 'bunny', 'hamster', 'mouse'],
+  Wild: ['fox', 'bear', 'panda', 'tiger', 'lion', 'koala', 'raccoon', 'deer', 'hedgehog', 'monkey', 'capybara', 'owl'],
+  Farm: ['pig', 'cow', 'sheep', 'duck'],
+  Water: ['frog', 'penguin', 'turtle', 'axolotl', 'octopus'],
+  Magic: ['dragon', 'unicorn', 'ghost', 'slime'],
+  Objects: ['arrow', 'hand', 'pencil', 'wand', 'rocket', 'plane'],
+};
 const native = require('./native')();
 native.show(); // clean up after any earlier crash
 
@@ -108,7 +115,7 @@ function menu() {
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: 'Personalise', click: open },
     { label: settings.pause ? 'Resume' : 'Pause and use my normal pointer', accelerator: KEY, click: () => set({ pause: !settings.pause }) },
-    { label: 'Cursor', submenu: TYPES.map(t => ({ label: t === 'plane' ? 'Paper plane' : t[0].toUpperCase() + t.slice(1), type: 'radio', checked: (settings.type || 'cat') === t, click: () => set({ type: t }) })) },
+    { label: 'Cursor', submenu: Object.entries(TYPES).map(([group, list]) => ({ label: group, submenu: list.map(t => ({ label: t === 'plane' ? 'Paper plane' : t[0].toUpperCase() + t.slice(1), type: 'checkbox', checked: (settings.type || 'cat') === t, click: () => { shown = ''; set({ type: t }); } })) })) },
     { type: 'separator' }, { label: 'Quit', click: () => app.quit() }
   ]));
 }

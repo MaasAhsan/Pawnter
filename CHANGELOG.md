@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.0
+
+- 20 new pets, 30 in total: hamster, mouse, panda, tiger, lion, koala, raccoon, deer, hedgehog, monkey, capybara, owl, pig, cow, sheep, turtle, axolotl, octopus, dragon and unicorn.
+- Click, and your pet reaches out and pats the pointer, which squashes under the paw. Hold the button and the paw stays. Five quick clicks make it happy.
+- Things to wear: bow, scarf, party hat, crown, flower, beanie and glasses, in any colour.
+- Name your pet.
+- Pets flick their ears, tilt their heads, glance around and yawn before a nap. They settle sooner late at night, and kick up dust when they run.
+- Optional reminders to stretch, every 30 or 60 minutes.
+- One set of icons across the settings window, with new sliders and tabs.
+- Find a pet by typing, or by group. The tray menu has the same groups.
+- Redo, Ctrl+Z and Ctrl+Y. Remove a saved look, with undo.
+- Light and dark settings window, or follow Windows.
+- Look codes from earlier versions still work.
+
 ## 1.4.0
 
 - The pointer stays visible in the settings window.

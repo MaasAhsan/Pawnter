@@ -1,8 +1,8 @@
-![Ten small pets in a row under the name Pawnter](docs/images/hero.png)
+![Thirty small pets in three rows under the name Pawnter](docs/images/hero.png)
 
 # Pawnter
 
-Pawnter puts a small pet on your Windows desktop that chases your mouse pointer. Pick one of 10 pets, or swap the pointer for one of 6 objects, then change the colours to suit you.
+Pawnter puts a small pet on your Windows desktop that chases your mouse pointer. Pick one of 30 pets, or swap the pointer for one of 6 objects, then change its colours, dress it up and give it a name.
 
 **[Download for Windows](../../releases/latest)** · [Changelog](CHANGELOG.md) · [Report a problem](../../issues/new/choose)
 
@@ -11,20 +11,25 @@ Pawnter puts a small pet on your Windows desktop that chases your mouse pointer.
 ## What it does
 
 - Your pet walks when you move slowly and runs when you move fast.
+- Click, and it reaches out a paw, wing or tentacle and pats the pointer. Keep clicking and it gets happy.
 - Leave the mouse alone and it turns to face you, sits down, then naps. The pointer fades too, by as much as you choose.
 - When you move again, it opens its eyes and stands up before it sets off.
 - It works over other apps and over the Start menu.
 - It steps aside in full-screen games, and in any app you add to a list. It stays for full-screen video.
 
+![A cat, a duck and an octopus each patting the pointer](docs/images/pat.gif)
+
 ![A black cat sitting down to nap, then waking up to follow the pointer](docs/images/rest.gif)
 
 ### Make it yours
 
-Change the main colour, second colour, markings, eyes, size, pointer dot and trail. You can save looks, or copy one as a short code and send it to someone.
+Change the main colour, second colour, markings, eyes, size, pointer dot and trail. Give your pet a name and something to wear. You can save looks, or copy one as a short code and send it to someone.
 
-| Pick a cursor | Change the colours |
+| Pick a cursor | Change the style |
 | --- | --- |
-| ![Settings window with ten pets and six objects to choose from](docs/images/settings-cursor.png) | ![Settings window with colour choices for a fox](docs/images/settings-colours.png) |
+| ![Settings window with a search box, groups and a grid of pets](docs/images/settings-cursor.png) | ![Settings window with things to wear and colours for a panda](docs/images/settings-style.png) |
+
+![Seven things to wear: bow, scarf, party hat, crown, flower, beanie and glasses](docs/images/wear.png)
 
 The six objects replace the pointer itself:
 
@@ -50,6 +55,8 @@ To remove it, use **Settings > Apps** in Windows.
 
 - Open **Settings** from the tray icon to change your cursor. **Quit** is there too.
 - Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd> anywhere to pause or resume.
+- In the settings window, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes a change and <kbd>Ctrl</kbd>+<kbd>Y</kbd> brings it back.
+- Under **Extras** you can also ask your pet to remind you to stretch every 30 or 60 minutes.
 - Under **Extras** you can keep your normal pointer, choose where Pawnter pauses, or start it when you sign in.
 
 ![The Extras tab, with switches for how Pawnter behaves on this computer](docs/images/settings-extras.png)
@@ -124,4 +131,4 @@ Pawnter's code is under the [MIT licence](LICENSE). The fonts and libraries keep
 
 ## Credits
 
-Built with [Electron](https://www.electronjs.org) and [Koffi](https://koffi.dev). Fonts are [Figtree](https://github.com/erikdkennedy/figtree) and Caveat Brush. Their licences are in [`licenses/`](licenses).
+Built with [Electron](https://www.electronjs.org) and [Koffi](https://koffi.dev). Fonts are [Figtree](https://github.com/erikdkennedy/figtree) and Caveat Brush. Icons are from [Keyline Icons](https://keylineicons.com). Their licences are in [`licenses/`](licenses).
