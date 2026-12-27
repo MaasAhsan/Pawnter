@@ -108,15 +108,16 @@ function poll() {
 }
 
 const set = p => { settings = { ...settings, ...p }; store(); apply(); };
-let shown = '';
+let shown = '', words = {};
+const say = s => words[s] || s; // the tray speaks the language picked in the settings
 function menu() {
   if (!tray) return;
   const k = `${settings.pause}|${settings.type}`; if (k === shown) return; shown = k;
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Personalise', click: open },
-    { label: settings.pause ? 'Resume' : 'Pause and use my normal pointer', accelerator: KEY, click: () => set({ pause: !settings.pause }) },
-    { label: 'Cursor', submenu: Object.entries(TYPES).map(([group, list]) => ({ label: group, submenu: list.map(t => ({ label: t === 'plane' ? 'Paper plane' : t[0].toUpperCase() + t.slice(1), type: 'checkbox', checked: (settings.type || 'cat') === t, click: () => { shown = ''; set({ type: t }); } })) })) },
-    { type: 'separator' }, { label: 'Quit', click: () => app.quit() }
+    { label: say('Personalise'), click: open },
+    { label: say(settings.pause ? 'Resume' : 'Pause and use my normal pointer'), accelerator: KEY, click: () => set({ pause: !settings.pause }) },
+    { label: say('Cursor'), submenu: Object.entries(TYPES).map(([group, list]) => ({ label: say(group), submenu: list.map(t => ({ label: say(t === 'plane' ? 'Paper plane' : t[0].toUpperCase() + t.slice(1)), type: 'checkbox', checked: (settings.type || 'cat') === t, click: () => { shown = ''; set({ type: t }); } })) })) },
+    { type: 'separator' }, { label: say('Quit'), click: () => app.quit() }
   ]));
 }
 
@@ -133,10 +134,11 @@ ipcMain.on('boot', e => {
   const canLogin = app.isPackaged && process.platform !== 'linux';
   e.returnValue = {
     overlay: overlays.some(o => !o.w.isDestroyed() && o.w.webContents === e.sender), settings, prefs, hidden, canHide: native.canHide, canLogin, windows: !!native.front, desk: { apps: prefs.apps, last: lastApp },
-    hint: `${native.canHide ? '' : 'Your system does not let apps hide the pointer, so your cursor follows it instead. '}Press ${process.platform === 'darwin' ? 'Control+Option' : 'Ctrl+Alt'}+P anywhere to pause or resume. Closing this window keeps your cursor running. Version ${app.getVersion()}.`
+    keys: `${process.platform === 'darwin' ? 'Control+Option' : 'Ctrl+Alt'}+P`, version: app.getVersion()
   };
 });
 ipcMain.on('save', (e, json) => { if (!mine(e) || e.sender !== win?.webContents || json.length > 20000) return; try { settings = JSON.parse(json); store(); apply(); } catch {} });
+ipcMain.on('words', (e, w) => { if (!mine(e) || !w || typeof w !== 'object') return; words = Object.fromEntries(Object.entries(w).filter(([, v]) => typeof v === 'string').map(([k, v]) => [k, v.slice(0, 80)])); shown = ''; menu(); });
 ipcMain.on('drawn', e => { if (!overlays.some(o => !o.w.isDestroyed() && o.w.webContents === e.sender)) return; beat = Date.now(); if (isHidden() !== hidden) apply(); });
 ipcMain.on('paint', (e, px, w, h, hx, hy) => { // the pet and pointer as one picture, for use above Windows menus
   if (!over || !hidden || !(w > 0 && w <= 256 && h > 0 && h <= 256) || px?.length !== w * h * 4 || !overlays.some(o => !o.w.isDestroyed() && o.w.webContents === e.sender)) return;

@@ -2,7 +2,7 @@
 
 # Pawnter
 
-Pawnter puts a small pet on your Windows desktop that chases your mouse pointer. Pick one of 30 pets, or swap the pointer for one of 6 objects, then change its colours, dress it up and give it a name.
+Pawnter puts a small pet on your Windows desktop that chases your mouse pointer. Pick one of 30 pets, or swap the pointer for one of 6 objects, then change its colours, dress it up, choose how it walks and give it a name. The settings come in 10 languages.
 
 **[Download for Windows](../../releases/latest)** · [Changelog](CHANGELOG.md) · [Report a problem](../../issues/new/choose)
 
@@ -31,6 +31,10 @@ Change the main colour, second colour, markings, eyes, size, pointer dot and tra
 
 ![Seven things to wear: bow, scarf, party hat, crown, flower, beanie and glasses](docs/images/wear.png)
 
+Every pet has its own build and its own way of getting around: frogs squat and hop, axolotls crawl, deer prance. Under **Style** you can pick another way of walking for any of them.
+
+![A raccoon walking, creeping, hopping, on two legs and floating](docs/images/walks.gif)
+
 The six objects replace the pointer itself:
 
 ![Arrow, hand, pencil, wand, rocket and paper plane](docs/images/objects.png)
@@ -40,6 +44,12 @@ The six objects replace the pointer itself:
 It changes shape over text, links and window edges, and while something loads.
 
 ![Nine pointer shapes: text, link, resize, corner, move, precise, blocked, loading and help](docs/images/shapes.png)
+
+### In your language
+
+Pawnter follows the language Windows uses, or you can pick one under **Extras**: English, 中文, हिन्दी, Español, العربية, Français, বাংলা, Português, Bahasa Indonesia or اردو. Native speakers haven't checked the translations yet, so [corrections are welcome](../../issues/new/choose). What the pets say stays in English.
+
+![The settings window in Hindi, Arabic and Chinese](docs/images/languages.png)
 
 ## Install
 

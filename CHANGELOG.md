@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.1
+
+- Every pet has its own body now, standing, sitting and asleep. The frog squats with its knees up, the axolotl is long and low with feathery gills, bears and koalas sit on their bottoms, cows and deer lie down with their legs folded, the lion rests like a sphinx, and the panda brought bamboo.
+- Way of walking, under Style: Natural, Walk, Prance, Creep, Hop, Waddle, On two legs or Float. Each pet remembers its own.
+- The settings window and tray menu come in 10 languages: English, Chinese, Hindi, Spanish, Arabic, French, Bengali, Portuguese, Indonesian and Urdu. They follow Windows, or pick one under Extras. Arabic and Urdu run right to left.
+- Search finds pets by their name in your language or in English.
+- Pictures in the settings window fit each pet's shape, and speech bubbles have more room around long names.
+- Scarves, beanies and beaks fit better.
+- Look codes from earlier versions still work.
+
 ## 1.5.0
 
 - 20 new pets, 30 in total: hamster, mouse, panda, tiger, lion, koala, raccoon, deer, hedgehog, monkey, capybara, owl, pig, cow, sheep, turtle, axolotl, octopus, dragon and unicorn.
