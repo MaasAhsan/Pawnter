@@ -91,10 +91,13 @@ function lookAround() {
 }
 const tellDesk = () => { if (win && !win.isDestroyed()) win.webContents.send('desk', { apps: prefs.apps, last: lastApp }); };
 
-let wasDown = false, turn = 0, shape = 'arrow';
+let wasDown = false, turn = 0, shape = 'arrow', keys = 0, wheel = 0, spot = '';
 function poll() {
   if (resting()) return;
   const p = screen.getCursorScreenPoint(), down = native.down();
+  // For the reactions: count key presses and wheel turns while the pointer is still. Which key it was is never kept
+  const off = settings.off || [], at = `${p.x},${p.y}`, moved = at !== spot || down !== wasDown; spot = at;
+  if (native.input && !(off.includes('type') && off.includes('read'))) try { const n = native.input(moved); if (n === 1) keys++; else if (n === 2) wheel++; } catch (e) { console.error(e.message); native.input = null; }
   if (down !== wasDown) { wasDown = down; setTimeout(raise, 30); setTimeout(raise, 180); } // menus open on click: stay above them
   if (hidden && native.shape && !(turn++ & 1)) shape = native.shape();
   if (hidden && native.covered && prefs.front && !(turn & 7)) {
@@ -102,8 +105,8 @@ function poll() {
     if (near) over = true; else if (over && away > 2) { over = false; native.unpaint(); }
   } else if (over && (!hidden || !prefs.front)) { over = false; if (hidden) native.unpaint(); }
   for (const o of overlays) if (o.ready && !o.w.isDestroyed()) {
-    const x = p.x - o.b.x, y = p.y - o.b.y, inside = x >= 0 && y >= 0 && x < o.b.width && y < o.b.height, k = `${x},${y},${down},${shape},${over},${film}`;
-    if (k !== o.last) { o.last = k; o.w.webContents.send('pointer', x, y, down, inside, shape, over, film && hidden && shape === 'none'); }
+    const x = p.x - o.b.x, y = p.y - o.b.y, inside = x >= 0 && y >= 0 && x < o.b.width && y < o.b.height, rolls = inside && x > 0 && y > 0 && x < o.b.width - 1 && y < o.b.height - 1 ? wheel : o.wheel || 0, k = `${x},${y},${down},${shape},${over},${film},${keys},${rolls}`; o.wheel = rolls; // pushing against the edge of the screen looks like scrolling
+    if (k !== o.last) { o.last = k; o.w.webContents.send('pointer', x, y, down, inside, shape, over, film && hidden && shape === 'none', keys, rolls); }
   }
 }
 

@@ -21,6 +21,21 @@ Pawnter puts a small pet on your Windows desktop that chases your mouse pointer.
 
 ![A black cat sitting down to nap, then waking up to follow the pointer](docs/images/rest.gif)
 
+### It joins in
+
+Your pet notices what you're doing:
+
+- Swing the pointer about, then stop, and it gets dizzy.
+- Type, and it types along on a tiny keyboard. Type fast and it breaks into a sweat.
+- Scroll, and it puts on its glasses and reads.
+- Drag something, and it carries a parcel on its head until you let go.
+- When the computer is busy, it waits with an hourglass.
+- There are a few small surprises too. Try running into the edge of the screen.
+
+You can switch each one off under **Extras**.
+
+![A dizzy frog, a cat typing, a fox reading, a dog carrying a parcel and a bear waiting by an hourglass](docs/images/reactions.gif)
+
 ### Make it yours
 
 Change the main colour, second colour, markings, eyes, size, pointer dot and trail. Give your pet a name and something to wear. You can save looks, or copy one as a short code and send it to someone.
@@ -82,6 +97,8 @@ To remove it, use **Settings > Apps** in Windows.
 ## Privacy
 
 Pawnter has no account, ads or tracking, and doesn't send anything over the internet. Your settings are kept in one file on your computer. To pause in the right places, it checks which app is in front, and it saves only the names you add to the list.
+
+To type along with you, it notices that keys are being pressed. It never saves, logs or sends which ones, and you can switch this off: turn off both **Type along with me** and **Read while I scroll** under **Extras**, and it stops checking the keyboard. The code is in [`src/native.js`](src/native.js), in `input()`.
 
 ## Build it yourself
 

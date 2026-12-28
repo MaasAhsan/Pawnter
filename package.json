@@ -1,7 +1,7 @@
 {
   "name": "pawnter",
   "productName": "Pawnter",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "A small pet that chases your mouse pointer, on your whole desktop.",
   "main": "src/main.js",
   "private": true,

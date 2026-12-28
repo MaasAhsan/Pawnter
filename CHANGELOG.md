@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.5.2
+
+- Swing the pointer about, or draw fast circles, then stop: your pet gets dizzy, with swirly eyes and stars around its head.
+- Your pet types along on a tiny keyboard while you type. It sweats when you type fast, and looks pleased after a good burst.
+- It reads a book while you scroll, carries a parcel on its head while you drag, and waits by an hourglass while the computer is busy.
+- Little surprises: it bumps into the edge of the screen, jumps when a sudden move wakes it, and says hello when you come back after a few minutes.
+- Every reaction has a switch under Extras > Reactions. Switch one on to see it. The preview has new Type, Read and Dizzy buttons.
+- Pawnter notices that keys are being pressed, but never saves or sends which ones.
+- Fixed: since 1.5.0, pets ran in their stretching pose with their eyes shut. They run properly again.
+- Also includes everything from 1.5.1: new bodies for 26 pets, ways of walking, and settings in 10 languages.
+
 ## 1.5.1
 
 - Every pet has its own body now, standing, sitting and asleep. The frog squats with its knees up, the axolotl is long and low with feathery gills, bears and koalas sit on their bottoms, cows and deer lie down with their legs folded, the lion rests like a sphinx, and the panda brought bamboo.

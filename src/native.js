@@ -1,4 +1,5 @@
-// The few system calls Electron does not offer: hiding the real pointer and reading the mouse button.
+// The few system calls Electron does not offer: hiding the real pointer, reading the mouse button, and noticing that someone is typing or scrolling.
+// input() answers 0 for nothing, 1 for a key press, 2 for the wheel. It never says which key, and nothing here stores or logs keys.
 const NONE = { canHide: false, hide() {}, show() {}, down: () => false };
 
 // RGBA pixels to the cursor format Windows reads: hot spot, bitmap header, rows bottom to top in BGRA, then an empty mask
@@ -30,6 +31,8 @@ function windows() { // Windows' BOOL is a 4-byte int, not a 1-byte bool
   const GetSystemMetrics = user.func('int __stdcall GetSystemMetrics(int i)');
   // arrow, text, wait, cross, up, resize x5, no, hand, app starting, help
   const IDS = [32512, 32513, 32514, 32515, 32516, 32642, 32643, 32644, 32645, 32646, 32648, 32649, 32650, 32651];
+  const GetLastInputInfo = f('int', 'GetLastInputInfo', 'void *p'), info = Buffer.alloc(8); let tick = 0, held = false;
+  const quiet = v => v < 7 || v >= 0x10 && v <= 0x12 || v === 0x5B || v === 0x5C || v >= 0xA0 && v <= 0xB7; // mouse buttons, Shift, Ctrl, Alt, Windows, media keys
   const SHAPES = { 32512: 'arrow', 32513: 'text', 32514: 'wait', 32515: 'cross', 32516: 'up', 32642: 'nwse', 32643: 'nesw', 32644: 'we', 32645: 'ns', 32646: 'all', 32648: 'no', 32649: 'hand', 32650: 'busy', 32651: 'help' };
   const blank = id => SetSystemCursor(CreateCursor(null, 0, 0, 32, 32, Buffer.alloc(128, 0xff), Buffer.alloc(128, 0)), id); // Windows takes ownership of the cursor
   let ids = new Map(), matched = false, showing = 32512; const painted = new Set();
@@ -71,6 +74,12 @@ function windows() { // Windows' BOOL is a 4-byte int, not a 1-byte bool
     hide() {
       painted.clear(); const ok = IDS.map(blank).every(Boolean); learn(); return ok;
     },
+    input(moved) {
+      info.writeUInt32LE(8, 0); if (!GetLastInputInfo(info)) return 0; const t = info.readUInt32LE(4); if (t === tick) return 0; tick = t;
+      let key = false, other = held; held = false;
+      for (let v = 1; v < 255; v++) { const s = GetAsyncKeyState(v); if (s < 0) held = true; if (s < 0 || s & 1) quiet(v) ? other = true : key = true; }
+      return moved ? 0 : key ? 1 : other ? 0 : 2; // no key, no button and no movement: that leaves the wheel or a two-finger scroll
+    },
     show() { return SystemParametersInfoW(0x0057, 0, null, 0); }, // SPI_SETCURSORS: reload the user's own scheme
     down: () => (GetAsyncKeyState(GetSystemMetrics(23) ? 2 : 1) & 0x8000) !== 0 // 23: buttons swapped
   };
@@ -85,11 +94,16 @@ function x11() {
   const major = [0], minor = [0], ev = [0], er = [0];
   const ok = F.func('int XFixesQueryExtension(void *d, _Out_ int *a, _Out_ int *b)')(dpy, ev, er) && F.func('int XFixesQueryVersion(void *d, _Out_ int *a, _Out_ int *b)')(dpy, major, minor) && major[0] >= 4;
   const hideC = F.func('void XFixesHideCursor(void *d, unsigned long w)'), showC = F.func('void XFixesShowCursor(void *d, unsigned long w)');
+  const keymap = X.func('int XQueryKeymap(void *d, void *map)'), code = X.func('uint8_t XKeysymToKeycode(void *d, unsigned long sym)'), mods = Buffer.alloc(32); let old = null;
+  for (let s = 0xFFE1; s <= 0xFFEE; s++) { const c = code(dpy, s); if (c) mods[c >> 3] |= 1 << (c & 7); } // Shift, Ctrl, Alt and the like
   let off = false; // the X server undoes this by itself if the app dies
   return {
     canHide: !!ok,
     hide() { if (ok && !off) { hideC(dpy, root); flush(dpy); off = true; } return true; },
     show() { if (off) { showC(dpy, root); flush(dpy); off = false; } return true; },
+    input() { // X11 has no way to see the wheel from here
+      const now = Buffer.alloc(32); keymap(dpy, now); const fresh = old && now.some((b, i) => b & ~old[i] & ~mods[i]); old = now; return fresh ? 1 : 0;
+    },
     down() { const m = [0]; query(dpy, root, [0], [0], [0], [0], [0], [0], m); return (m[0] & 256) !== 0; }
   };
 }
@@ -97,7 +111,9 @@ function x11() {
 function mac() {
   const koffi = require('koffi'), cg = koffi.load('/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics');
   const state = cg.func('bool CGEventSourceButtonState(int32_t source, uint32_t button)');
-  return { ...NONE, down: () => state(0, 0) }; // macOS has no public call to hide the pointer over other apps
+  let count = null; try { count = cg.func('uint32_t CGEventSourceCounterForEventType(int32_t source, uint32_t type)'); } catch {} // totals only: 10 is key down, 22 is the wheel
+  let k = 0, w = 0; const input = moved => { const a = count(0, 10), b = count(0, 22), r = a !== k ? 1 : b !== w ? 2 : 0; k = a; w = b; return moved ? 0 : r; };
+  return { ...NONE, ...(count && { input }), down: () => state(0, 0) }; // macOS has no public call to hide the pointer over other apps
 }
 
 module.exports = Object.assign(() => {
